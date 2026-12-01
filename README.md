@@ -85,7 +85,7 @@ Los permisos se controlan con tres middlewares:
 | GET | `/api/servidores` | Admin | Listar todos los servidores |
 | GET | `/api/servidores/mios` | Con sesión | Listar mis servidores |
 | GET | `/api/servidores/:id` | Dueño o admin | Obtener un servidor |
-| POST | `/api/servidores` | Con sesión | Crear un servidor (con plan o personalizado) |
+| POST | `/api/servidores` | Con sesión | Crear un servidor (con plan o personalizado) y registrar su pago simulado |
 | PUT | `/api/servidores/:id` | Dueño o admin | Encender o apagar un servidor |
 | DELETE | `/api/servidores/:id` | Dueño o admin | Eliminar un servidor |
 | GET | `/api/usuarios` | Admin | Listar usuarios |
@@ -96,6 +96,7 @@ Los permisos se controlan con tres middlewares:
 ## Base de datos
 
 Tablas principales: `usuarios`, `planes` y `servidores`. Tabla auxiliar de solo lectura: `ubicaciones`.
+La tabla `pagos` guarda el pago simulado de cada servidor creado (monto, método y estado `aprobado`).
 
 Para convertir una cuenta en admin:
 ```sql
