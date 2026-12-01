@@ -28,7 +28,6 @@ function soloAdmin(req, res, next) {
   next();
 }
 
-// Deja pasar al admin o al dueño del servidor
 function duenoOAdmin(req, res, next) {
   const sql = "SELECT id_usuario FROM servidores WHERE id_servidor = ?";
 

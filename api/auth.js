@@ -35,7 +35,7 @@ const jwt = require("jsonwebtoken");
 router.post("/login", (req, res) => {
   const { username, password } = req.body;
 
-  // Busca por usuario o por email: el mismo dato se compara con las dos columnas
+
   const sql = "SELECT * FROM usuarios WHERE username = ? OR email = ?";
 
   conexion.query(sql, [username, username], async (error, results) => {

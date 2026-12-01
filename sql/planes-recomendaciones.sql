@@ -1,7 +1,3 @@
--- Ejecutar DESPUÉS de planes-mobs.sql.
--- Cambia Endermite por Slime y Silverfish por Araña,
--- y agrega la recomendación que se ve en la ventana de cada plan.
-
 ALTER TABLE planes ADD COLUMN recomendacion VARCHAR(500) NULL;
 
 UPDATE planes SET nombre = 'Slime', descripcion = 'El plan inicial para probar NexusHost.',

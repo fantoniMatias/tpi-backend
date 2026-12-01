@@ -1,7 +1,3 @@
--- Planes de NexusHost con nombres de mobs hostiles, del más débil al más fuerte.
--- Convierte los 3 planes originales y agrega 6 nuevos.
--- Precios en pesos, a $1500 por GB de RAM. Son datos simulados.
-
 UPDATE planes SET nombre = 'Endermite', ram_gb = 2, cpu_cores = 1, almacenamiento_gb = 10, precio = 3000, max_jugadores = 5,
   descripcion = 'El más chico. Para probar o jugar con un par de amigos.' WHERE id_plan = 1;
 

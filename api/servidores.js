@@ -3,8 +3,6 @@ const router = express.Router();
 const conexion = require("../conexion");
 const { verificarToken, soloAdmin, duenoOAdmin } = require("../middleware/authMiddleware");
 
-// Une cada servidor con su dueño, su plan y su ubicación.
-// Si no tiene plan (personalizado) usa la RAM y el disco guardados en el servidor
 const SELECT_SERVIDOR = `
   SELECT s.*, u.username AS propietario,
          IFNULL(p.nombre, 'Personalizado') AS plan,
@@ -114,7 +112,6 @@ router.get("/servidores/:id", verificarToken, duenoOAdmin, (req, res) => {
 router.post("/servidores", verificarToken, (req, res) => {
   const { nombre_servidor, id_plan, edicion, tipo_software, version, id_ubicacion, ram_gb, almacenamiento_gb, metodo_pago, monto } = req.body;
 
-  // Un servidor personalizado llega sin plan: va NULL y se guardan su RAM y su disco
   const sql = `
     INSERT INTO servidores
       (id_usuario, id_plan, nombre_servidor, ip, edicion, tipo_software, version, id_ubicacion, ram_gb, almacenamiento_gb)
@@ -130,7 +127,6 @@ router.post("/servidores", verificarToken, (req, res) => {
       return res.status(400).json({ mensaje: "No se pudo crear el servidor" });
     }
 
-    // Pago simulado: se guarda como aprobado y queda unido al servidor recién creado
     const sqlPago = `
       INSERT INTO pagos (id_usuario, monto, metodo_pago, estado, id_servidor)
       VALUES (?, ?, ?, 'aprobado', ?)
