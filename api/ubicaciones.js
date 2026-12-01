@@ -8,7 +8,7 @@ const conexion = require("../conexion");
  * @apiGroup Ubicaciones
  * @apiDescription Ruta pública. Tabla auxiliar de solo lectura (no cuenta para el mínimo de tablas).
  *
- * @apiSuccess {Object[]} ubicaciones Lista de ubicaciones (id_ubicacion, ciudad, pais, codigo_pais).
+ * @apiSuccess {Object[]} ubicaciones Lista de ubicaciones (id_ubicacion, ciudad).
  */
 router.get("/ubicaciones", (req, res) => {
   conexion.query("SELECT * FROM ubicaciones", (error, results) => {

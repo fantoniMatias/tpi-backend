@@ -23,7 +23,6 @@ router.get("/planes", (req, res) => {
   });
 });
 
-
 /**
  * @api {get} /planes/:id Obtener un plan
  * @apiName ObtenerPlan
@@ -52,7 +51,6 @@ router.get("/planes/:id", (req, res) => {
     res.json(results[0]);
   });
 });
-
 
 /**
  * @apiDefine DatosPlan
@@ -101,7 +99,6 @@ router.post("/planes", verificarToken, soloAdmin, (req, res) => {
   );
 });
 
-
 /**
  * @api {put} /planes/:id Editar un plan
  * @apiName EditarPlan
@@ -143,7 +140,6 @@ router.put("/planes/:id", verificarToken, soloAdmin, (req, res) => {
   );
 });
 
-
 /**
  * @api {delete} /planes/:id Eliminar un plan
  * @apiName EliminarPlan
@@ -174,7 +170,6 @@ router.delete("/planes/:id", verificarToken, soloAdmin, (req, res) => {
     res.json({ mensaje: "Plan eliminado correctamente" });
   });
 });
-
 
 module.exports = router;
 
