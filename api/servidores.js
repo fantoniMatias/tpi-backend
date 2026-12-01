@@ -105,12 +105,14 @@ router.get("/servidores/:id", verificarToken, duenoOAdmin, (req, res) => {
  * @apiBody {String="vanilla","paper","forge","fabric"} tipo_software Software.
  * @apiBody {String} version Versión del juego.
  * @apiBody {Number} id_ubicacion Id de la ubicación.
+ * @apiBody {String="tarjeta","mercadopago","transferencia"} metodo_pago Método de pago (simulado).
+ * @apiBody {Number} monto Total mensual que se paga.
  *
  * @apiSuccess (201) {Number} id_servidor Id del servidor creado.
  * @apiError (400) NoSeCreo Faltan datos o son inválidos.
  */
 router.post("/servidores", verificarToken, (req, res) => {
-  const { nombre_servidor, id_plan, edicion, tipo_software, version, id_ubicacion, ram_gb, almacenamiento_gb } = req.body;
+  const { nombre_servidor, id_plan, edicion, tipo_software, version, id_ubicacion, ram_gb, almacenamiento_gb, metodo_pago, monto } = req.body;
 
   // Un servidor personalizado llega sin plan: va NULL y se guardan su RAM y su disco
   const sql = `
@@ -128,7 +130,19 @@ router.post("/servidores", verificarToken, (req, res) => {
       return res.status(400).json({ mensaje: "No se pudo crear el servidor" });
     }
 
-    res.status(201).json({ id_servidor: result.insertId });
+    // Pago simulado: se guarda como aprobado y queda unido al servidor recién creado
+    const sqlPago = `
+      INSERT INTO pagos (id_usuario, monto, metodo_pago, estado, id_servidor)
+      VALUES (?, ?, ?, 'aprobado', ?)
+    `;
+
+    conexion.query(sqlPago, [req.usuario.id, monto, metodo_pago, result.insertId], (errorPago) => {
+      if (errorPago) {
+        return res.status(400).json({ mensaje: "No se pudo registrar el pago" });
+      }
+
+      res.status(201).json({ id_servidor: result.insertId });
+    });
   });
 });
 
